@@ -130,7 +130,15 @@ namespace App.Application.Checkout.Command.PlaceOrder
                 userId,
                 totalPrice = order.TotalPrice,
                 shippingFee,
+                couponDiscount = discountPercent,
                 paymentMethod = request.PaymentMethod,
+                customerName = $"{user.FName} {user.LName}".Trim(),
+                customerEmail = user.Email,
+                customerPhone = user.PhoneNumber,
+                recipientName,
+                shippingAddress,
+                shippingCity = city,
+                shippingCountry,
                 items = orderItems.Select(oi => new
                 {
                     productId = oi.ProductId,

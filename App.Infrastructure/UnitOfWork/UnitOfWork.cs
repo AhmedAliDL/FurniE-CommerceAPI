@@ -91,7 +91,8 @@ namespace App.Infrastructure.UnitOfWork
             var changedAt = DateTime.UtcNow;
             Guid? userId = _currentUserService.UserId;
 
-            foreach (var entry in _context.ChangeTracker.Entries<Order>())
+            // Snapshot: the loop below adds history/outbox entities to the tracker.
+            foreach (var entry in _context.ChangeTracker.Entries<Order>().ToList())
             {
                 string fromStatus;
                 string toStatus;
